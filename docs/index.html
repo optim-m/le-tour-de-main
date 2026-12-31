@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tour de main</title>
+<meta name="theme-color" content="#193e34"><meta name="description" content="Un jeu en français, à découvrir dans le navigateur.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193e34;--paper:#fbf4df;--red:#ad361f;--wash:#ece6cd;--line:#989d83;--bg:#dedcc9;color:var(--ink);background:var(--bg);font:15px/1.26 Arial,sans-serif;scroll-padding-top:12px}
+body{margin:0}
+body[data-p="1"]{--ink:#203b54;--paper:#faf2da;--wash:#e7e2ce}
+body[data-p="2"]{--ink:#314624;--paper:#f7efcc;--wash:#e3e3b9}
+body[data-p="3"]{--ink:#472737;--paper:#fff1d2;--wash:#efdfc2;--red:#ae3a15}
+body[data-p="4"]{--ink:#202f29;--paper:#f6f1e5;--wash:#e5e3d3;--red:#942a30}
+button,input,select{font:inherit;color:inherit}
+button,select{border:1px solid var(--ink);border-radius:2px;background:transparent;min-height:34px;padding:4px 9px;cursor:pointer;font-weight:600;touch-action:manipulation}
+button:disabled{color:#535549;border-color:#aaa995;cursor:default}
+button:not(:disabled):hover{background:var(--wash);box-shadow:inset 0 -2px var(--ink)}
+button.on,button.on:hover{color:var(--paper);background:var(--ink)}
+button.hot,button.hot:hover{background:var(--red);color:white;border-color:var(--red)}
+button:not(:disabled):active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #1977d2;outline-offset:2px}
+main{width:min(1330px,97%);margin:1vh auto;background:var(--paper);padding:0 24px;box-shadow:0 3px 20px #27261418;border:1px solid #0002}
+header,.spread,.above,.bar,.closing,.pair,.flex,footer,.row,.stitch,.colophon,.choice{display:flex;align-items:center;gap:8px}
+header,footer,.above,.bar,.stitch,.closing,.colophon,.choice{justify-content:space-between}
+header{height:50px;border-bottom:1px solid var(--ink)}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3,.serif,.term,blockquote,.firstWord,.roman{font-family:Georgia,'Times New Roman',serif}
+h1{font-size:29px;font-weight:normal;letter-spacing:-1px}
+i{font-family:Georgia,serif}
+.caps,.folio{font:bold 12px/1.4 Arial,sans-serif;letter-spacing:1.55px;text-transform:uppercase}
+.folio{color:var(--red)}
+b,output,.num{font-variant-numeric:tabular-nums lining-nums}
+.num{display:inline;white-space:normal;word-spacing:0}
+output{display:block;font:bold 34px/1.15 Georgia,serif;letter-spacing:0.1px;font-variant-numeric:tabular-nums}
+.above{min-height:89px;border-bottom:4px double var(--ink);background:var(--paper);padding:6px 0}
+#amount{flex:1}
+#limit{text-align:right;font-size:15px;max-width:37%}
+.spread{align-items:stretch;gap:22px}
+article{flex:1;min-width:0}
+aside{flex:0 0 32%;border-left:1px solid var(--ink);padding-left:20px;align-self:stretch}
+h2{font-size:23px;font-weight:normal}
+.bar{min-height:43px}
+.row{border-top:1px solid var(--line);min-height:97px;position:relative;padding:6px 0;gap:12px}
+.roman{font-size:20px;color:var(--red);width:29px;text-align:center;flex:none}
+.wood{width:93px;background:none;border:0;padding:0;flex:none}
+.wood svg{width:100%;display:block}
+.term{font-size:24px;display:block;font-weight:bold}
+.mid{flex:1;min-width:0}
+.pair{justify-content:space-evenly;text-align:center}
+.pair>div{flex:1}
+.pair button{min-width:82px}
+.small,small{font-size:13px;line-height:1.3}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.line{border-top:2px solid var(--ink);padding-top:5px}
+.meter{height:5px;background:var(--wash);margin:5px 0;position:relative}
+.meter div{height:5px;background:var(--red)}
+.group{border-top:1px solid var(--line);padding:7px 0}
+.group p,.group .flex{margin-top:4px}
+.choice{padding:4px 0}
+.choice button{flex:1}
+.red{color:var(--red)}
+.ghost{border:0;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.stitch{border-top:1px solid var(--ink);padding:6px 0;min-height:47px}
+blockquote{font-size:18px;font-style:italic;flex:1}
+footer{border-top:4px double var(--ink);padding:5px 0;font-size:13px}
+footer .flex{gap:15px}
+.closing{padding:7px 0;border-top:1px solid var(--ink)}
+.closeText{font-size:18px;font-style:italic;flex:1}
+.start .above{justify-content:center;text-align:center;padding:20px 0}
+.start output{font-size:58px}
+.start #limit{display:none}
+.first{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;text-align:center;min-height:326px}
+.first svg{width:min(394px,100%);display:block;margin:auto}
+.firstWord{font-size:clamp(54px,7vw,112px);font-style:italic;letter-spacing:-4px}
+.first button{padding:14px 26px;font-size:21px}
+.bridge{display:block;color:var(--red);font:68px/1 Georgia,serif}
+.start .stitch{padding:20px 0}
+.start blockquote{font-size:21px}
+.start{max-width:1160px;margin-top:4vh;padding:0 36px}
+.start .bar{padding:16px 0}
+.manual .row{min-height:126px}
+.manual .wood{width:150px}
+.manual .term{font-size:32px}
+.manual .stitch{min-height:65px}
+.manual aside p{font-size:18px;line-height:1.5;font-family:Georgia,serif;margin:12px 0}
+.manual aside{padding:16px 22px}
+.arrow{font:25px/1 Georgia;display:block}
+.tiny{display:block;font-size:13px;font-weight:400}
+.finish{text-align:center;padding:36px 0;max-width:675px;margin:auto}
+.finish svg{width:220px}
+.finish h2{font-size:42px}
+.finish p{font:23px/1.5 Georgia;margin:20px auto}
+dialog{background:var(--paper);color:inherit;border:2px solid var(--ink);width:min(520px,96%)}
+dialog::backdrop{background:#10241db3}
+dialog p{margin:12px 0}
+#tech{display:grid;gap:9px}
+#msg{color:var(--red)}
+#notice:empty{display:none}
+#notice{padding:7px 0;border-bottom:1px solid var(--line)}
+.flash{animation:win .55s}
+@keyframes win{0%,55%{color:var(--red)}}
+@media(min-width:1051px) and (min-height:850px){.row{min-height:105px}.group{padding:11px 0}main{margin-top:1vh}.stitch{min-height:65px}}
+@media(max-width:1050px){
+ main,.start{width:100%;margin:0;padding:0 14px;border:none}
+ .spread{display:block}
+ aside{border:0;padding:0}
+ .row{gap:6px}
+ .above{position:sticky;top:0;z-index:3;display:block;min-height:0}
+ #limit{text-align:left;max-width:100%;font-size:14px}
+ output{font-size:26px}
+ .first{grid-template-columns:1fr 140px 1fr}
+ .firstWord{font-size:44px;letter-spacing:-2px}
+ button,select{min-height:44px}
+ .manual .wood{width:104px}
+ .manual .row{min-height:95px}
+ .manual aside{padding:0}
+ .manual aside p{font-size:16px;margin:6px 0}
+ .start .stitch,.stitch,.closing,footer{align-items:flex-start;flex-wrap:wrap}
+ footer .flex{gap:5px}
+ .start blockquote{font-size:18px}
+}
+@media(max-width:640px){
+ main,.start{padding:0 10px}
+ header{height:45px}
+ h1{font-size:24px}
+ .caps,.folio{letter-spacing:1px;font-size:11px}
+ header .caps{display:none}
+ .first{grid-template-columns:1fr 1fr;min-height:200px;gap:8px}
+ .first>div:nth-child(2){grid-area:2/1/3/3;padding-bottom:15px}
+ .firstWord{font-size:36px}
+ .bridge{font-size:36px;display:inline;margin-right:10px;vertical-align:middle}
+ .start .above,.start .bar{padding:9px 0}
+ .start output{font-size:43px}
+ .start .stitch,.stitch{display:block;padding:8px 0}
+ .start blockquote,blockquote{font-size:17px}
+ .row{display:grid;grid-template-columns:54px 1fr;gap:5px;padding:9px 0}
+ .row .roman{display:none}
+ .wood,.manual .wood{width:54px}
+ .term,.manual .term{font-size:18px}
+ .row .end{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .row .end button{flex:1}
+ .row .end .tiny{display:inline}
+ .pair{gap:3px}
+ .pair button{min-width:64px;padding:4px}
+ .pair b{font-size:14px}
+ .row .mid{font-size:14px}
+ .lines{gap:5px}
+ .line b{font-size:13px}
+ .line button{padding:3px;width:100%}
+ .bar,.choice,.colophon,.closing,.flex{flex-wrap:wrap;gap:4px}
+ .bar{padding:6px 0}
+ .closing{display:block}
+ h2{font-size:21px}
+ .small,small{font-size:13px}
+ .num{overflow-wrap:normal}
+ output{font-size:22px}
+ #limit{font-size:13px}
+ #rate{display:none}
+ .above #outsideRate{display:none}
+ footer>span{display:block;width:100%}
+ footer{gap:0}
+ .flex>button{padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(min-width:1051px){
+ .row .end{width:152px;text-align:center;flex:none}
+ .row .end button{min-width:60px}
+ .row .end .flex{justify-content:center}
+ .end .tiny{font-variant-numeric:tabular-nums}
+ .row .pair>button{min-width:98px}
+ .row .pair .wood{min-width:86px}
+ .row .pair .wood svg{width:86px}
+ #limit{width:37%}
+ output{font-size:30px}
+ .row .pair .term{font-size:23px}
+ .manual .row .pair .wood{width:143px}
+ .manual .row .pair .wood svg{width:143px}
+}
+@media(min-width:1051px) and (max-height:849px){
+ main:not(.start){margin:0 auto}
+ main:not(.start) header{height:40px}
+ main:not(.start) .above{min-height:70px;padding:3px 0}
+ .row{min-height:85px;padding:3px 0}
+ .wood{width:83px}
+ .row .pair .wood svg{width:78px;margin:auto}
+ .bar{min-height:35px}
+ .group{padding:5px 0}
+ .line{padding-top:2px}
+ .meter{margin:3px 0}
+ .closing{padding:4px 0}
+ .stitch{min-height:40px;padding:3px 0}
+ footer{padding:2px 0}
+}
+@media(max-width:640px){
+ .row .end button{min-width:48px}
+ .row.plates{display:block}
+ .plates .pair .wood{min-width:56px;width:56px}
+ .plates .pair .term{font-size:17px}
+ .plates .pair>div:last-child{font-size:13px}
+ .plates .end{margin-top:5px}
+ .plates .pair button{padding:0 2px}
+ .manual .plates .end{min-height:17px}
+ input{max-width:100%}
+}
+</style>
+</head>
+<body>
+<main id="book">
+<header><h1>Le tour de main</h1><span class="caps" id="heading"></span><span class="folio">Éd. originale</span></header>
+<div id="notice" role="status"></div>
+<div class="above"><div id="amount"><span class="caps">Gestes transmis</span><output aria-live="off" id="total">0</output></div><div id="limit"></div></div>
+<div id="page"></div>
+<div class="stitch"><span class="folio">Glose · IA</span><blockquote id="quote"></blockquote><button class="ghost small" id="archive">Relire</button></div>
+<footer><span id="status"></span><div class="flex"><button class="ghost" id="files">Sauvegardes</button><button class="ghost" id="restart">Nouvelle partie</button></div></footer>
+</main>
+<dialog id="dialog"><form method="dialog" class="bar"><h2 id="modalTitle"></h2><button>Fermer</button></form><section id="tech"></section><p id="msg" role="alert"></p></dialog>
+<script src="rules.js"></script><script src="progress.js"></script><script src="sim.js"></script><script src="story.js"></script><script src="save.js"></script><script src="art.js"></script><script src="view.js"></script><script src="boot.js"></script>
+</body></html>
